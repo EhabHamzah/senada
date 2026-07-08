@@ -41,6 +41,10 @@ export interface CoffeeProduct {
   grade?: string;
   /** Kandungan detail: kafein, kelembapan, keasaman, body, sweetness. */
   facts?: CoffeeFact[];
+  /** Rating bintang 1-5 (boleh desimal, mis. 4.5). Admin-managed. */
+  rating?: number;
+  /** Jumlah ulasan yang mendasari rating di atas. */
+  reviewCount?: number;
 }
 
 export interface CartItem {

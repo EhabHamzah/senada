@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CoffeeProduct, ROAST_LABEL } from "@/lib/types";
 import { formatIdr } from "@/lib/utils";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { StarRating } from "@/components/ui/StarRating";
 import { AddToCartButton } from "./AddToCartButton";
 
 export function CoffeeCard({ product }: { product: CoffeeProduct }) {
@@ -30,6 +31,14 @@ export function CoffeeCard({ product }: { product: CoffeeProduct }) {
         <p className="mt-1 font-mono text-xs text-copper">
           {ROAST_LABEL[product.roastLevel]} · {product.processMethod}
         </p>
+
+        {product.rating !== undefined && (
+          <StarRating
+            rating={product.rating}
+            reviewCount={product.reviewCount}
+            className="mt-2"
+          />
+        )}
 
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {product.tastingNotes.map((note) => (

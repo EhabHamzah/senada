@@ -26,9 +26,9 @@ export function AboutSection() {
             Tentang Kami
           </p>
           <h2 className="mt-3 font-display text-4xl font-bold">
-            <RevealText text="Pusat Kopi Organik" />
+            <RevealText text="Pusat Kopi Organik" trigger="mount" />
             <br />
-            <RevealText text="dari Kebun Nusantara" delay={0.2} />
+            <RevealText text="dari Kebun Nusantara" delay={0.2} trigger="mount" />
           </h2>
           <p className="mt-5 font-body text-base leading-relaxed text-ink/70 dark:text-cream/70">
             Senada lahir dari keinginan sederhana: menghubungkan petani kopi

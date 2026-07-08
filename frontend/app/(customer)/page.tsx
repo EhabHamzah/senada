@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/customer/Hero";
 import { ProductGrid } from "@/components/customer/ProductGrid";
-import { coffeeProducts } from "@/lib/data";
+import { getFeaturedProducts } from "@/lib/db/queries";
 import { AboutSection } from "@/components/customer/landing/AboutSection";
 import { ServicesSection } from "@/components/customer/landing/ServicesSection";
 import { WhyChooseSection } from "@/components/customer/landing/WhyChooseSection";
@@ -10,29 +10,48 @@ import { TestimonialsSection } from "@/components/customer/landing/TestimonialsS
 import { StatsSection } from "@/components/customer/landing/StatsSection";
 import { JournalSection } from "@/components/customer/landing/JournalSection";
 import { CtaSection } from "@/components/customer/landing/CtaSection";
-import { StackSection } from "@/components/reactbits/StackSection";
+import { SectionBackground } from "@/components/reactbits/SectionBackground";
 
-export default function HomePage() {
-  const featured = coffeeProducts.filter((p) => p.isFeatured);
+/**
+ * Semua section di bawah Hero dibungkus SectionBackground (bg solid +
+ * pattern tekstur), BUKAN lagi StackSection -- efek sticky/overlapping-
+ * scroll yang dipakai StackSection terbukti bermasalah di section
+ * berkonten panjang (grid kartu produk/galeri/jurnal): konten di bawah
+ * lipatan kepotong/ketutup sebelum sempat kelihatan atau diklik user.
+ * Dilaporkan berulang kali (Services, About, Menu, WhyChoose) --
+ * dilepas total dari semua section, bukan cuma yang dilaporkan,
+ * karena pola masalahnya struktural (section berkonten panjang +
+ * position:sticky), bukan kasus per-section.
+ */
+export default async function HomePage() {
+  const featured = await getFeaturedProducts();
 
   return (
     <main>
       <Hero />
 
-      {/* Setiap section di bawah Hero dibungkus StackSection supaya
-          efek overlapping-scroll konsisten -- index HARUS urut menaik
-          sesuai posisi (menentukan z-index tumpukan). */}
-      <StackSection index={10}>
+      <SectionBackground>
         <div className="py-12">
           <ServicesSection />
         </div>
-      </StackSection>
+      </SectionBackground>
 
-      <StackSection index={20}>
+      <SectionBackground>
         <AboutSection />
-      </StackSection>
+      </SectionBackground>
 
-      <StackSection index={30}>
+      {/* SENGAJA TIDAK pakai SectionBackground (gak ada pattern SVG di
+          sini) -- background solid gelap (bg-ink) permanen, TIDAK ikut
+          toggle light/dark global, sama seperti badge rating "X pts"
+          di CoffeeCard yang juga selalu gelap. Class `dark` lokal di
+          wrapper ini SENGAJA ditambah supaya semua styling dark-mode
+          di dalam CoffeeCard/SpotlightCard (dark:bg-white/[0.03],
+          dark:text-cream/70, dst) otomatis aktif walau toggle global
+          lagi di light mode -- lihat @custom-variant dark di
+          globals.css: dark: aktif untuk siapa pun turunan .dark, bukan
+          cuma html.dark. Tanpa ini, teks di kartu bisa gak kebaca kalau
+          toggle global masih light (teks gelap di atas bg gelap). */}
+      <div className="dark bg-ink text-cream">
         <section id="menu" className="mx-auto max-w-6xl px-6 py-24">
           <div className="mb-12 flex items-end justify-between">
             <div>
@@ -52,31 +71,30 @@ export default function HomePage() {
           </div>
           <ProductGrid products={featured} />
         </section>
-      </StackSection>
+      </div>
 
-      <StackSection index={40}>
+      <SectionBackground>
         <WhyChooseSection />
-      </StackSection>
+      </SectionBackground>
 
-      <StackSection index={50}>
+      <SectionBackground>
         <StatsSection />
-      </StackSection>
+      </SectionBackground>
 
-      <StackSection index={60}>
+      <SectionBackground>
         <GallerySection />
-      </StackSection>
+      </SectionBackground>
 
-      <StackSection index={70}>
-        <TestimonialsSection />
-      </StackSection>
+      {/* Testimonials & Cta TIDAK dibungkus SectionBackground -- Testimonials
+          udah punya bg-ink + pattern sendiri, Cta udah punya foto background
+          sendiri. Bungkus di situ cuma nambah lapisan mubazir yang ketutup. */}
+      <TestimonialsSection />
 
-      <StackSection index={80}>
+      <SectionBackground>
         <JournalSection />
-      </StackSection>
+      </SectionBackground>
 
-      <StackSection index={90}>
-        <CtaSection />
-      </StackSection>
+      <CtaSection />
     </main>
   );
 }

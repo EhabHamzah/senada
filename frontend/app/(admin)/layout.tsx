@@ -1,20 +1,25 @@
 import { Sidebar } from "@/components/admin/Sidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 /**
- * PENTING (belum diimplementasikan): layout ini belum dilindungi
- * middleware/auth guard. Siapa pun yang tahu URL /dashboard bisa
- * mengaksesnya. Lihat README.md bagian "Roadmap" — ini prioritas
- * keamanan #1 sebelum route group ini di-deploy ke publik.
+ * Auth guard untuk seluruh route group ini SUDAH aktif -- lihat
+ * proxy.ts (matcher "/dashboard/:path*"). Siapa pun tanpa sesi valid
+ * otomatis di-redirect ke /login sebelum sampai ke layout ini.
  */
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const adminUsername = process.env.ADMIN_USERNAME ?? "Admin";
+
   return (
     <div className="flex min-h-screen bg-cream dark:bg-ink">
-      <Sidebar />
-      <main className="flex-1 p-8">{children}</main>
+      <Sidebar adminUsername={adminUsername} />
+      <div className="flex-1">
+        <AdminHeader />
+        <main className="p-8">{children}</main>
+      </div>
     </div>
   );
 }

@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { ICONS } from "@/lib/icons";
 import { useCartStore, useCartSubtotal } from "@/lib/store/cartStore";
 import { formatIdr } from "@/lib/utils";
+import { buildOrderWhatsAppUrl } from "@/lib/whatsapp";
 import { CartItemRow } from "./CartItemRow";
 
 /**
@@ -24,6 +26,7 @@ export function CartView() {
   const items = useCartStore((state) => state.items);
   const clearCart = useCartStore((state) => state.clearCart);
   const subtotal = useCartSubtotal();
+  const [note, setNote] = useState("");
 
   if (items.length === 0) {
     return (
@@ -48,6 +51,17 @@ export function CartView() {
     );
   }
 
+  /**
+   * `window.location.origin` sebelumnya dipakai untuk nyisipin link
+   * foto produk ke pesan WhatsApp -- itu sudah dihapus dari
+   * `buildOrderWhatsAppUrl` (lihat lib/whatsapp.ts), jadi tidak
+   * dibutuhkan lagi di sini.
+   */
+  function handleOrderViaWhatsApp() {
+    const url = buildOrderWhatsAppUrl(items, note);
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
@@ -66,22 +80,44 @@ export function CartView() {
         ))}
       </div>
 
-      <div className="mt-6 flex items-center justify-between rounded-2xl border border-copper/15 p-5">
+      <div className="mt-6 rounded-2xl border border-copper/15 p-5">
+        <label
+          htmlFor="order-note"
+          className="block font-body text-xs uppercase tracking-wider text-ink/50 dark:text-cream/50"
+        >
+          Catatan (opsional — alamat, waktu pengiriman, dll)
+        </label>
+        <textarea
+          id="order-note"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          rows={2}
+          placeholder="Contoh: Kirim ke Jl. Contoh No. 1, Balikpapan. Tolong dikirim sore hari."
+          className="mt-2 w-full resize-none rounded-xl border border-copper/25 bg-transparent px-3 py-2 font-body text-sm outline-none focus:border-copper"
+        />
+      </div>
+
+      <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-copper/15 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-ink/50 dark:text-cream/50">
             Subtotal
           </p>
           <p className="font-display text-2xl">{formatIdr(subtotal)}</p>
         </div>
-        {/* Checkout belum terhubung ke pembayaran/backend asli — lihat
-            frontend/README.md bagian Roadmap. Tombol ini sengaja
-            di-disable dulu daripada berpura-pura sudah berfungsi. */}
+        {/*
+         * PENTING (jujur soal batasan): ini BUKAN checkout/payment
+         * sungguhan -- cuma generate link WhatsApp berisi ringkasan
+         * pesanan (termasuk LINK ke foto produk, karena wa.me tidak
+         * bisa attach foto otomatis). Pembayaran & konfirmasi masih
+         * manual lewat chat WhatsApp dengan admin. Lihat roadmap di
+         * frontend/README.md untuk status checkout otomatis sungguhan.
+         */}
         <button
-          disabled
-          title="Checkout belum tersedia — belum ada backend/payment gateway"
-          className="cursor-not-allowed rounded-full bg-copper/40 px-6 py-3 font-body text-sm font-medium text-ink/60"
+          onClick={handleOrderViaWhatsApp}
+          className="flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 font-body text-sm font-semibold text-white transition-colors hover:bg-[#1FAE54]"
         >
-          Checkout (Segera Hadir)
+          <AppIcon icon={ICONS.messageCircle} width={18} />
+          Pesan via WhatsApp
         </button>
       </div>
     </div>

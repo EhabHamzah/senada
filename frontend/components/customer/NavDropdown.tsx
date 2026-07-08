@@ -44,7 +44,7 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        className="flex items-center gap-1 whitespace-nowrap transition-colors hover:text-copper"
+        className="flex items-center gap-1 whitespace-nowrap font-body text-xs font-semibold uppercase tracking-wide text-cream transition-colors hover:text-copper"
       >
         {label}
         <AppIcon

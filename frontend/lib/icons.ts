@@ -15,6 +15,7 @@ import layoutDashboard from "@iconify-icons/lucide/layout-dashboard";
 import logOut from "@iconify-icons/lucide/log-out";
 import mail from "@iconify-icons/lucide/mail";
 import mapPin from "@iconify-icons/lucide/map-pin";
+import messageCircle from "@iconify-icons/lucide/message-circle";
 import minus from "@iconify-icons/lucide/minus";
 import moon from "@iconify-icons/lucide/moon";
 import pencil from "@iconify-icons/lucide/pencil";
@@ -71,6 +72,7 @@ export const ICONS = {
   logOut,
   mail,
   mapPin,
+  messageCircle,
   minus,
   moon,
   pencil,

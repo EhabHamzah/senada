@@ -1,57 +1,51 @@
-# Backend (Rencana — Belum Diimplementasikan)
+# Backend — Status: Digabung ke `frontend/`
 
-Folder ini sengaja masih kosong. Ditulis dulu supaya arsitektur target jelas
-sebelum mulai coding, bukan supaya terlihat sudah ada progres.
+Folder ini **tidak berisi kode aktif**. Ditinggalkan sebagai catatan
+histori keputusan arsitektur, supaya jelas kenapa strukturnya jadi begini.
 
-## Kenapa Belum Ada Kode di Sini
+## Keputusan yang Diambil
 
-Untuk kebutuhan tugas akhir sejauh ini, seluruh data produk kopi masih
-di-mock langsung di `frontend/lib/data.ts`. Itu cukup untuk demo UI, tapi
-tidak cukup untuk:
+Draft awal folder ini merencanakan server terpisah (Express/Fastify) dengan
+Prisma sebagai ORM. Setelah masuk tahap implementasi, tiga keputusan besar
+diambil:
 
-- Menyimpan pesanan asli dari customer
-- Update stok tanpa edit kode
-- Login admin yang aman
-- Data yang persist antar sesi
+1. **Tidak ada server terpisah.** Next.js Server Actions dan Server
+   Component sudah cukup untuk kebutuhan CRUD skala tugas akhir ini —
+   deploy satu service ke Vercel, bukan dua.
+2. **ORM: Drizzle**, bukan Prisma — lebih ringan untuk serverless (tidak
+   ada query engine binary terpisah yang menambah cold-start latency).
+3. **Auth: JWT custom** (`jose`, edge-safe) dengan kredensial admin
+   tunggal via environment variable — bukan NextAuth/Auth.js, karena cuma
+   butuh satu akun admin, bukan sistem multi-user.
 
-## Rencana Arsitektur
+## Di Mana Kode "Backend"-nya Sekarang?
 
-```
-backend/
-├─ prisma/
-│  └─ schema.prisma       # Skema relasional: products, orders, order_items, users
-├─ src/
-│  ├─ routes/              # atau Next.js Route Handlers jika tidak pisah server
-│  ├─ services/            # Business logic (mis. validasi stok saat checkout)
-│  └─ middleware/           # Auth guard untuk endpoint admin
-└─ README.md               # File ini
-```
+Semua ada di dalam `frontend/`:
 
-**Keputusan yang belum diambil** (perlu didiskusikan sebelum mulai coding):
+| Fungsi | Lokasi |
+| --- | --- |
+| Skema database | `frontend/lib/db/schema.ts` |
+| Koneksi database | `frontend/lib/db/client.ts` |
+| Query data produk | `frontend/lib/db/queries.ts` |
+| Create/Update/Delete produk | `frontend/lib/db/actions.ts` (Server Actions) |
+| Auth admin (JWT + bcrypt) | `frontend/lib/auth/` |
+| Guard route `/dashboard` | `frontend/proxy.ts` |
+| Validasi input | `frontend/lib/validation/coffeeProduct.ts` |
 
-1. **Route Handler Next.js** (`frontend/app/api/**/route.ts`) vs **server
-   terpisah** (Express/Fastify) di folder `backend/` ini. Untuk skala tugas
-   akhir, Route Handler biasanya cukup dan lebih sederhana — tidak perlu
-   deploy dua service terpisah. Folder `backend/` di monorepo ini baru
-   relevan penuh kalau memang pilih server terpisah.
-2. **ORM**: Prisma (lebih banyak dipakai, dokumentasi lengkap) atau Drizzle
-   (lebih ringan, type-safe query builder).
-3. **Auth**: NextAuth/Auth.js untuk admin, atau custom JWT sederhana.
+## Skema yang Jadi Dipakai
 
-## Skema Data yang Dibutuhkan (Draft)
+Beda dari draft awal (yang merencanakan tabel `orders`/`order_items`/
+`admin_users` terpisah) — skema aktual cuma satu tabel: `products`. Alasan:
 
-Mengacu ke `CoffeeProduct` di `frontend/lib/types.ts`, tabel relasional
-minimal yang dibutuhkan:
+- **Tidak ada tabel `orders`** — checkout jalan via WhatsApp (lihat
+  `frontend/lib/whatsapp.ts`), bukan sistem pemesanan tersimpan di
+  database. Lihat `docs/alur-pemesanan.md` di root untuk alurnya.
+- **Tidak ada tabel `admin_users`** — auth masih single-credential via
+  environment variable, bukan multi-user.
+- **Origin & tasting notes tidak dinormalisasi** jadi tabel terpisah —
+  dipakai kolom native Postgres (array, kolom biasa) untuk kesederhanaan
+  di tahap ini.
 
-- `products` — id, slug, name, roast_level, process_method, price_idr, stock
-- `origins` — product_id (FK), country, region, farm, altitude_m
-- `tasting_notes` — product_id (FK), note
-- `orders` — id, customer_name, status, created_at
-- `order_items` — order_id (FK), product_id (FK), quantity, price_at_purchase
-- `admin_users` — id, email, password_hash
-
-## Status
-
-Tidak ada kode yang bisa dijalankan di folder ini. Ini murni dokumen
-perencanaan supaya saat mulai implementasi, arahnya sudah jelas dan tidak
-bolak-balik ganti keputusan besar (ORM, auth strategy, dsb).
+Kalau nanti butuh checkout otomatis (payment gateway) atau multi-admin,
+tabel-tabel itu bisa ditambah menyusul — bukan blocker untuk skala saat
+ini.

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AppIcon } from "@/components/ui/AppIcon";
+import { ICONS } from "@/lib/icons";
 import { ThemeToggle } from "./ThemeToggle";
 import { CartLink } from "./CartLink";
 import { NavDropdown } from "./NavDropdown";
@@ -8,8 +10,8 @@ import { NavDropdown } from "./NavDropdown";
  * - Tampil langsung: yang paling penting buat konversi/navigasi utama
  *   (Katalog, Tentang Kami, Kontak).
  * - Masuk dropdown "Lainnya": section pendukung/marketing yang tidak
- *   krusial buat selalu terlihat (Menu unggulan, Kenapa Senada,
- *   Testimoni, Galeri, Jurnal).
+ *   krusial buat selalu terlihat (Menu unggulan, Keunggulan, Testimoni,
+ *   Galeri, Jurnal).
  *
  * Semua href "/#id" adalah anchor ke section di landing page ("/"),
  * lihat id aslinya di masing-masing file section.
@@ -32,7 +34,11 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-copper/10 bg-ink">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <Link href="/" className="shrink-0 font-display text-lg font-bold text-copper">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2 font-display text-lg font-bold text-copper"
+        >
+          <AppIcon icon={ICONS.coffee} width={20} />
           Senada
         </Link>
 

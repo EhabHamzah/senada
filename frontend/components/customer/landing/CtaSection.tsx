@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { MagneticButton } from "@/components/reactbits/MagneticButton";
 import { ParallaxImage } from "@/components/reactbits/ParallaxImage";
 import { FadeInWhenVisible } from "@/components/reactbits/FadeInWhenVisible";
 
@@ -34,9 +33,12 @@ export function CtaSection() {
           Gratis ongkir untuk pembelian pertama di area Balikpapan.
         </p>
         <div className="mt-8 flex justify-center">
-          <MagneticButton onClick={() => router.push("/catalog")}>
+          <button
+            onClick={() => router.push("/catalog")}
+            className="rounded-lg bg-copper px-8 py-3 font-body text-sm font-medium text-ink transition-colors hover:bg-copper/90"
+          >
             Mulai Belanja
-          </MagneticButton>
+          </button>
         </div>
       </FadeInWhenVisible>
     </section>

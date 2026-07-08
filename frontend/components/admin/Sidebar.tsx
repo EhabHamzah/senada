@@ -14,13 +14,20 @@ const navItems = [
   { href: "/dashboard/settings", label: "Pengaturan", icon: ICONS.settings },
 ];
 
-export function Sidebar() {
+interface SidebarProps {
+  /** Dilewatkan dari layout.tsx (Server Component) -- ADMIN_USERNAME
+   *  env var server-only, tidak bisa dibaca langsung di sini karena
+   *  file ini "use client" (di-bundle untuk browser). */
+  adminUsername: string;
+}
+
+export function Sidebar({ adminUsername }: SidebarProps) {
   const pathname = usePathname();
 
   return (
     <aside className="sticky top-0 flex h-screen w-64 flex-col border-r border-copper/15 bg-black/[0.02] p-6 dark:bg-white/[0.02]">
       <Link href="/dashboard" className="font-display text-xl font-bold text-copper">
-        Atelier Admin
+        Senada Admin
       </Link>
 
       <nav className="mt-10 flex flex-col gap-1">
@@ -44,7 +51,20 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="mt-auto border-t border-copper/10 pt-4">
+      <div className="mt-auto space-y-3 border-t border-copper/10 pt-4">
+        <div className="flex items-center gap-3 rounded-xl px-2 py-2">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-copper/15 text-copper">
+            <AppIcon icon={ICONS.users} width={16} />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate font-body text-sm font-medium">
+              {adminUsername}
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-ink/40 dark:text-cream/40">
+              Administrator
+            </p>
+          </div>
+        </div>
         <LogoutButton />
       </div>
     </aside>

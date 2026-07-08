@@ -1,16 +1,11 @@
-# Coffee Atelier
+# Senada
 
-Website e-commerce / sistem pemesanan Coffee Shop premium — tugas akhir.
+Website e-commerce kopi single origin Nusantara — tugas akhir.
 
-Project ini disusun sebagai **monorepo sederhana**: kode UI dipisah dari kode
-server/data supaya keduanya bisa berkembang sendiri-sendiri tanpa saling
-tercampur, meskipun saat ini `backend/` masih berupa rencana (belum ada
-implementasi jalan).
-
-```
+```text
 coffee-atelier/
-├─ frontend/     # Next.js app — semua yang user lihat & pakai
-├─ backend/      # Rencana API/database — lihat backend/README.md
+├─ frontend/     # Next.js app — UI + database + auth + semua logic
+├─ backend/      # Dokumentasi historis (lihat backend/README.md)
 └─ README.md     # File ini
 ```
 
@@ -22,25 +17,36 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:3000`. Detail lengkap (stack, design system, roadmap,
-catatan bug yang pernah ditemukan) ada di [`frontend/README.md`](./frontend/README.md).
+Buka `http://localhost:3000`. Butuh `.env.local` berisi `DATABASE_URL`,
+`ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET` — lihat
+`frontend/.env.local.example`.
 
-## Kenapa Dipisah frontend/ dan backend/?
+## Status Saat Ini
 
-Saat ini seluruh data (`frontend/lib/data.ts`) masih mock/hardcoded di sisi
-frontend. Begitu backend asli (database + API) dibuat, folder `frontend/`
-tidak perlu berubah struktur — tinggal ganti sumber data dari mock ke
-`fetch()`/Server Action yang manggil `backend/`. Pemisahan folder dari awal
-ini investasi kecil supaya migrasi nanti tidak perlu restrukturisasi ulang.
+| Bagian | Status |
+| --- | --- |
+| Landing page | Selesai — hero carousel, 9 section, animasi scroll |
+| Katalog & keranjang | Selesai — data dari database asli (Neon) |
+| Pemesanan | Selesai — checkout via WhatsApp (bukan payment gateway) |
+| Admin dashboard | Selesai — CRUD produk persist ke database, auth guard aktif |
+| Database | Neon Postgres + Drizzle ORM, tabel `products` |
+| Deploy | Belum — masih jalan lokal |
 
-## Status Jujur
+## Kenapa Cuma Ada `frontend/`?
 
-| Bagian    | Status                                                        |
-| --------- | -------------------------------------------------------------- |
-| Frontend  | UI lengkap untuk landing, katalog, cart (statis), admin shell  |
-| Backend   | **Belum ada kode** — baru dokumentasi rencana di `backend/README.md` |
-| Auth      | Belum ada — route `(admin)` masih bisa diakses siapa saja      |
-| Database  | Belum ada — semua data mock di `frontend/lib/data.ts`          |
+Awalnya folder `backend/` disiapkan untuk server terpisah (Express/Fastify).
+Setelah masuk tahap implementasi, keputusannya berubah: database (Drizzle +
+Neon) dan logic server (Server Actions Next.js) ternyata lebih simpel
+ditaruh **langsung di dalam** `frontend/` — tidak perlu deploy dua service
+terpisah untuk skala tugas akhir ini. Folder `backend/` dipertahankan
+sebagai catatan histori keputusan, bukan kode aktif. Detail lengkap di
+[`backend/README.md`](./backend/README.md).
 
-Jangan anggap project ini "siap produksi" hanya karena UI-nya sudah bagus —
-lihat roadmap di `frontend/README.md` untuk daftar lengkap yang belum selesai.
+## Dokumentasi Lain
+
+- [`frontend/README.md`](./frontend/README.md) — stack, struktur folder,
+  design system, cara jalankan migrasi database
+- [`docs/alur-penggunaan.md`](./docs/alur-penggunaan.md) — alur navigasi
+  pengunjung (diagram Mermaid)
+- [`docs/alur-pemesanan.md`](./docs/alur-pemesanan.md) — alur checkout via
+  WhatsApp (diagram Mermaid)

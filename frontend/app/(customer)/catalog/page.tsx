@@ -1,11 +1,13 @@
 import { ProductGrid } from "@/components/customer/ProductGrid";
-import { coffeeProducts } from "@/lib/data";
+import { getAllProducts } from "@/lib/db/queries";
 
 export const metadata = {
   title: "Katalog — Senada",
 };
 
-export default function CatalogPage() {
+export default async function CatalogPage() {
+  const coffeeProducts = await getAllProducts();
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <p className="font-display text-base uppercase tracking-[0.2em] text-copper">

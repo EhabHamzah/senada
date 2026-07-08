@@ -7,7 +7,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { RevealText } from "@/components/reactbits/RevealText";
-import { MagneticButton } from "@/components/reactbits/MagneticButton";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { ICONS } from "@/lib/icons";
 import { heroSlides } from "@/lib/heroSlides";
@@ -133,12 +132,13 @@ export function Hero() {
         </div>
 
         <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-4">
-          <MagneticButton onClick={() => router.push("/catalog")}>
-            <span className="flex items-center gap-1.5">
-              Jelajahi Katalog
-              <AppIcon icon={ICONS.chevronRight} width={16} />
-            </span>
-          </MagneticButton>
+          <button
+            onClick={() => router.push("/catalog")}
+            className="flex items-center gap-1.5 rounded-lg bg-copper px-8 py-3 font-body text-sm font-medium text-ink transition-colors hover:bg-copper/90"
+          >
+            Jelajahi Katalog
+            <AppIcon icon={ICONS.chevronRight} width={16} />
+          </button>
           <Link
             href="/#about"
             className="flex items-center gap-1.5 rounded-lg border border-cream/30 bg-ink/40 px-8 py-3 font-body text-sm font-medium text-cream backdrop-blur-sm transition-colors hover:bg-ink/60"
