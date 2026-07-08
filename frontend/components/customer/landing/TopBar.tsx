@@ -18,7 +18,7 @@ export function TopBar() {
           </span>
           <span className="flex items-center gap-1.5">
             <AppIcon icon={ICONS.mapPin} width={13} className="text-copper" />
-            Balikpapan, Kalimantan Timur
+            Banjarbaru, Kalimantan Selatan
           </span>
         </div>
         <div className="flex items-center gap-3">
