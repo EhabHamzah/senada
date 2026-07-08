@@ -90,4 +90,4 @@ setup database ada di [`frontend/README.md`](./frontend/README.md).
 
 ## Lisensi
 
-[MIT](./LICENSE) © 2026 Muhammad Dzakwan Najmi
+[MIT](./LICENSE) © 2026 Ehab Hamzah
