@@ -53,7 +53,7 @@ export function DataTable({ data, onEdit, onDelete }: DataTableProps) {
         <div className="overflow-x-auto rounded-2xl border border-copper/15">
           <table className="w-full text-left font-body text-sm">
             <thead>
-              <tr className="border-b border-copper/15 bg-copper/5 font-mono text-xs uppercase tracking-wider text-copper">
+              <tr className="border-b border-copper/15 bg-copper/5 font-body text-xs font-semibold uppercase tracking-wider text-copper">
                 <th className="px-5 py-3">Nama</th>
                 <th className="px-5 py-3">Origin</th>
                 <th className="px-5 py-3">Roast</th>
@@ -82,7 +82,7 @@ export function DataTable({ data, onEdit, onDelete }: DataTableProps) {
                         size={12}
                       />
                     ) : (
-                      <span className="font-mono text-xs text-ink/30 dark:text-cream/30">
+                      <span className="font-body text-xs text-ink/30 dark:text-cream/30">
                         —
                       </span>
                     )}
@@ -129,7 +129,7 @@ export function DataTable({ data, onEdit, onDelete }: DataTableProps) {
       )}
 
       {search && filtered.length > 0 && (
-        <p className="mt-3 font-mono text-xs text-ink/40 dark:text-cream/40">
+        <p className="mt-3 font-body text-xs text-ink/40 dark:text-cream/40">
           Menampilkan {filtered.length} dari {data.length} produk.
         </p>
       )}

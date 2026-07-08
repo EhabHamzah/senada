@@ -68,3 +68,11 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer components {
+  /* Dipakai di ProductFormModal — satu tempat untuk styling input form
+     supaya konsisten, bukan diulang di tiap <input>. */
+  .input-base {
+    @apply mt-1 w-full rounded-xl border border-copper/40 bg-transparent px-3 py-2 font-body text-sm outline-none transition-colors focus:border-copper;
+  }
+}

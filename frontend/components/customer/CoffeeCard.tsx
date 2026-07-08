@@ -16,7 +16,7 @@ export function CoffeeCard({ product }: { product: CoffeeProduct }) {
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-moss/90 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-cream">
+        <span className="absolute left-3 top-3 rounded-full bg-moss/90 px-3 py-1 font-body text-[10px] font-semibold uppercase tracking-wider text-cream">
           {product.origin.region}
         </span>
         {product.cupScore && (
@@ -28,7 +28,7 @@ export function CoffeeCard({ product }: { product: CoffeeProduct }) {
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-xl">{product.name}</h3>
-        <p className="mt-1 font-mono text-xs text-copper">
+        <p className="mt-1 font-body text-xs text-copper">
           {ROAST_LABEL[product.roastLevel]} · {product.processMethod}
         </p>
 

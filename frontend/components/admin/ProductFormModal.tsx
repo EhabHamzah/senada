@@ -146,7 +146,7 @@ export function ProductFormModal({
         e.preventDefault();
         onClose();
       }}
-      className="w-full max-w-lg rounded-2xl border border-copper/15 bg-cream p-0 backdrop:bg-ink/60 dark:bg-ink"
+      className="m-auto w-full max-w-lg rounded-2xl border border-copper/15 bg-cream p-0 backdrop:bg-ink/60 dark:bg-ink"
     >
       <form onSubmit={handleSubmit} className="flex max-h-[85vh] flex-col">
         <div className="flex items-center justify-between border-b border-copper/10 px-6 py-4">
@@ -383,7 +383,7 @@ function Field({
       </label>
       {children}
       {hint && !error && (
-        <p className="mt-1 font-mono text-xs text-ink/40 dark:text-cream/40">
+        <p className="mt-1 font-body text-xs text-ink/40 dark:text-cream/40">
           {hint}
         </p>
       )}

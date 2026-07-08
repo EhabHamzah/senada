@@ -39,7 +39,7 @@ export default function OrdersPage() {
         </p>
 
         <div className="mx-auto mt-6 max-w-md rounded-xl border border-copper/10 bg-copper/5 p-4 text-left">
-          <p className="font-mono text-xs uppercase tracking-wider text-copper">
+          <p className="font-body text-xs uppercase tracking-wider text-copper">
             Roadmap
           </p>
           <p className="mt-2 font-body text-xs text-ink/60 dark:text-cream/60">

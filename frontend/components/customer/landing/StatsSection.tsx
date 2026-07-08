@@ -10,7 +10,7 @@ export function StatsSection() {
             <p className="font-display text-4xl text-copper">
               <AnimatedCounter value={stat.value} suffix={stat.suffix} />
             </p>
-            <p className="mt-2 font-mono text-xs uppercase tracking-wider text-ink/50 dark:text-cream/50">
+            <p className="mt-2 font-body text-xs uppercase tracking-wider text-ink/50 dark:text-cream/50">
               {stat.label}
             </p>
           </div>

@@ -10,7 +10,7 @@ const SOCIAL_LINKS = [
 export function TopBar() {
   return (
     <div className="hidden border-b border-copper/10 bg-ink text-cream sm:block">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2 font-mono text-xs">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2 font-body text-xs">
         <div className="flex items-center gap-6">
           <span className="flex items-center gap-1.5">
             <AppIcon icon={ICONS.clock} width={13} className="text-copper" />

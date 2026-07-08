@@ -35,7 +35,7 @@ export function AdminHeader() {
   return (
     <header className="sticky top-0 z-10 flex items-center justify-between border-b border-copper/10 bg-cream/80 px-8 py-4 backdrop-blur-sm dark:bg-ink/80">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-wider text-ink/40 dark:text-cream/40">
+        <p className="font-body text-[11px] uppercase tracking-wider text-ink/40 dark:text-cream/40">
           Dashboard / {pageTitle}
         </p>
         <h2 className="font-display text-lg">{pageTitle}</h2>

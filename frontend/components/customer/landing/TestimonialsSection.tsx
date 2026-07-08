@@ -54,7 +54,7 @@ export function TestimonialsSection() {
                 </div>
                 <div className="text-left">
                   <p className="font-display text-sm">{current.name}</p>
-                  <p className="font-mono text-xs text-copper">
+                  <p className="font-body text-xs text-copper">
                     {current.role}
                   </p>
                 </div>

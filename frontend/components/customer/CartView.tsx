@@ -99,7 +99,7 @@ export function CartView() {
 
       <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-copper/15 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-ink/50 dark:text-cream/50">
+          <p className="font-body text-xs uppercase tracking-wider text-ink/50 dark:text-cream/50">
             Subtotal
           </p>
           <p className="font-display text-2xl">{formatIdr(subtotal)}</p>

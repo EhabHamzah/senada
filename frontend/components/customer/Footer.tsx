@@ -19,7 +19,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="font-mono text-xs uppercase tracking-wider text-copper">
+          <h3 className="font-body text-xs font-semibold uppercase tracking-wider text-copper">
             Jam Buka
           </h3>
           <ul className="mt-4 space-y-2 font-body text-sm text-ink/70 dark:text-cream/70">
@@ -35,7 +35,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="font-mono text-xs uppercase tracking-wider text-copper">
+          <h3 className="font-body text-xs font-semibold uppercase tracking-wider text-copper">
             Kontak
           </h3>
           <ul className="mt-4 space-y-3 font-body text-sm text-ink/70 dark:text-cream/70">
@@ -55,7 +55,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="font-mono text-xs uppercase tracking-wider text-copper">
+          <h3 className="font-body text-xs font-semibold uppercase tracking-wider text-copper">
             Galeri
           </h3>
           <div className="mt-4 grid grid-cols-3 gap-2">
@@ -77,7 +77,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-copper/10 py-6 text-center font-mono text-xs text-ink/40 dark:text-cream/40">
+      <div className="border-t border-copper/10 py-6 text-center font-body text-xs text-ink/40 dark:text-cream/40">
         © {new Date().getFullYear()} Senada. Seluruh hak cipta dilindungi.
       </div>
     </footer>

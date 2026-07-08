@@ -60,7 +60,7 @@ export function Sidebar({ adminUsername }: SidebarProps) {
             <p className="truncate font-body text-sm font-medium">
               {adminUsername}
             </p>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-ink/40 dark:text-cream/40">
+            <p className="font-body text-[10px] uppercase tracking-wider text-ink/40 dark:text-cream/40">
               Administrator
             </p>
           </div>

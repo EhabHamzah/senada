@@ -44,7 +44,7 @@ export default async function DashboardPage() {
           >
             <AppIcon icon={icon} width={18} className="text-copper" />
             <p className="mt-3 font-display text-2xl">{value}</p>
-            <p className="font-mono text-xs uppercase tracking-wider text-ink/50 dark:text-cream/50">
+            <p className="font-body text-xs uppercase tracking-wider text-ink/50 dark:text-cream/50">
               {label}
             </p>
           </div>
@@ -63,10 +63,10 @@ export default async function DashboardPage() {
 
       <div className="mt-8 space-y-1 rounded-2xl border border-copper/15 p-6">
         <div className="mb-4 flex items-center justify-between">
-          <p className="font-mono text-xs uppercase tracking-wider text-copper">
+          <p className="font-body text-xs uppercase tracking-wider text-copper">
             Level Stok per Produk
           </p>
-          <div className="flex items-center gap-3 font-mono text-[10px] text-ink/40 dark:text-cream/40">
+          <div className="flex items-center gap-3 font-body text-[10px] text-ink/40 dark:text-cream/40">
             <span className="flex items-center gap-1">
               <span className="h-2 w-2 rounded-full bg-moss" /> Aman (≥15)
             </span>
@@ -112,7 +112,7 @@ export default async function DashboardPage() {
               </span>
 
               <span
-                className={`w-16 shrink-0 rounded-full px-2 py-0.5 text-center font-mono text-[10px] uppercase ${status.badgeClass}`}
+                className={`w-16 shrink-0 rounded-full px-2 py-0.5 text-center font-body text-[10px] uppercase ${status.badgeClass}`}
               >
                 {status.label}
               </span>
