@@ -12,7 +12,7 @@ import {
 
 /**
  * Skema awal: cuma tabel `products`, sengaja BELUM ada `orders` /
- * `order_items` / `admin_users` seperti draft awal di backend/README.md.
+ * `order_items` / `admin_users` seperti rencana awal desain skema.
  * Alasannya: checkout sekarang jalan via WhatsApp (lib/whatsapp.ts),
  * jadi belum butuh tabel order tersendiri; admin auth juga masih
  * single-credential via env var (lib/auth/), belum butuh tabel user.

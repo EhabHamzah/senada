@@ -1,8 +1,8 @@
 # Frontend — Senada
 
 Next.js 16 (App Router) + Tailwind CSS v4 + Drizzle ORM (Neon Postgres).
-Semua logic — UI, database, auth, checkout — ada di folder ini (lihat
-`../backend/README.md` untuk kenapa tidak ada server terpisah).
+Semua logic — UI, database, auth, checkout — ada di dalam project Next.js
+ini, lewat Server Actions dan Server Component, tanpa server terpisah.
 
 ## Setup
 
@@ -30,7 +30,7 @@ Semua logic — UI, database, auth, checkout — ada di folder ini (lihat
    ⚠️ Kalau hash-nya mengandung `$` dan disimpan lewat Next.js env loader,
    setiap `$` **wajib** di-escape jadi `\$` (Next.js melakukan variable
    expansion pada `.env.local`, `$2b$12$...` akan salah diparse kalau
-   tidak di-escape).
+   tidak di-escape). Berlaku juga di Environment Variables Vercel.
 
 3. Push schema database & seed data awal:
 
@@ -83,11 +83,11 @@ frontend/
 │  ├─ auth/                      # session.ts, actions.ts (JWT + bcrypt)
 │  ├─ validation/                # Zod schema form produk
 │  ├─ types.ts                   # CoffeeProduct dan tipe domain lain
-│  ├─ data.ts                    # Mock data — CUMA dipakai scripts/seed.ts, bukan live app
+│  ├─ data.ts                    # Data seed awal (dipakai scripts/seed.ts)
 │  └─ whatsapp.ts                # Generator link pesan order WhatsApp
 ├─ scripts/
 │  ├─ seed.ts                    # Isi database dari lib/data.ts (idempotent)
-│  └─ update-ratings.ts          # Migrasi one-time isi kolom rating
+│  └─ update-ratings.ts          # Migrasi isi kolom rating
 ├─ providers/ThemeProvider.tsx   # Dark/light mode
 ├─ proxy.ts                      # Auth guard untuk /dashboard/**
 └─ drizzle.config.ts             # Config drizzle-kit
@@ -95,31 +95,31 @@ frontend/
 
 ## Database
 
-Skema di `lib/db/schema.ts` — satu tabel `products` (lihat
-`../backend/README.md` untuk alasan tidak ada tabel `orders`/`admin_users`).
+Skema di `lib/db/schema.ts` — satu tabel `products`, mencakup origin,
+tasting notes, roast level, harga, stok, komposisi, cup score, dan rating.
 
 Perintah yang tersedia:
 
 ```bash
-npm run db:push      # Sync schema ke Neon (tanpa file migrasi versioned)
-npm run db:seed      # Isi 8 produk awal (aman dijalankan ulang, skip yang sudah ada)
+npm run db:push      # Sync schema ke Neon
+npm run db:seed      # Isi produk awal (aman dijalankan ulang, skip yang sudah ada)
 npm run db:studio    # Buka Drizzle Studio (GUI browse database)
-npx tsx scripts/update-ratings.ts   # Migrasi one-time isi rating produk
+npx tsx scripts/update-ratings.ts   # Migrasi isi rating produk
 ```
 
 ## Auth Admin
 
-Single-credential via environment variable (bukan tabel user) — JWT
-disimpan di cookie httpOnly, divalidasi di `proxy.ts` untuk semua route
-`/dashboard/**`. Login di `/login`.
+Single-credential via environment variable — JWT disimpan di cookie
+httpOnly, divalidasi di `proxy.ts` untuk semua route `/dashboard/**`.
+Login di `/login`.
 
 ## Pemesanan
 
-Checkout **bukan** payment gateway — tombol "Pesan via WhatsApp" di
-`/cart` generate link `wa.me` berisi ringkasan pesanan (produk, jumlah,
-harga, catatan), buka WhatsApp dengan pesan siap kirim ke nomor bisnis
-(`lib/config.ts`). Pembayaran & konfirmasi tetap manual lewat chat. Detail
-alur: `../docs/alur-pemesanan.md`.
+Tombol "Pesan via WhatsApp" di `/cart` generate ringkasan pesanan
+(produk, jumlah, harga, catatan) dan membuka WhatsApp dengan pesan siap
+kirim ke nomor bisnis (`lib/config.ts`) — pendekatan yang menjaga
+komunikasi tetap personal antara pelanggan dan admin. Detail alur:
+`../docs/alur-pemesanan.md`.
 
 ## Design System
 
@@ -141,13 +141,3 @@ npm run start     # jalankan hasil build
 npm run lint      # ESLint
 npx tsc --noEmit  # type-check tanpa build
 ```
-
-## Roadmap (Belum Diimplementasikan)
-
-- [ ] Halaman detail produk (`/catalog/[slug]`)
-- [ ] Checkout otomatis (payment gateway) — saat ini manual via WhatsApp
-- [ ] Sistem ulasan pelanggan sungguhan — rating saat ini admin-managed,
-      bukan submission dari pelanggan (butuh akun pelanggan yang belum ada)
-- [ ] Multi-admin — auth saat ini single-credential
-- [ ] Deploy ke Vercel — `DATABASE_URL` dan kredensial admin perlu di-set
-      di Environment Variables Vercel, belum pernah dites di produksi

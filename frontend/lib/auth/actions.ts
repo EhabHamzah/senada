@@ -16,7 +16,7 @@ export interface LoginState {
 /**
  * Auth single-admin via env var — BUKAN sistem multi-user. Kalau nanti
  * backend/database sungguhan ada, ini harus diganti user table +
- * pengecekan role per-user. Lihat backend/README.md.
+ * pengecekan role per-user.
  */
 export async function loginAction(
   _prevState: LoginState,
