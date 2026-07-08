@@ -41,7 +41,7 @@ export function Footer() {
           <ul className="mt-4 space-y-3 font-body text-sm text-ink/70 dark:text-cream/70">
             <li className="flex items-start gap-2">
               <AppIcon icon={ICONS.mapPin} width={15} className="mt-0.5 shrink-0 text-copper" />
-              Balikpapan, Kalimantan Timur
+              Banjarbaru, Kalimantan Selatan
             </li>
             <li className="flex items-center gap-2">
               <AppIcon icon={ICONS.mail} width={15} className="shrink-0 text-copper" />
@@ -49,7 +49,9 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <AppIcon icon={ICONS.phone} width={15} className="shrink-0 text-copper" />
-              +62 812 3456 7890
+              <a href="https://wa.me/6282357821049" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-copper">
+                +62 823-5782-1049
+              </a>
             </li>
           </ul>
         </div>

@@ -9,7 +9,7 @@ export function CtaSection() {
   const router = useRouter();
 
   return (
-    <section className="relative overflow-hidden py-24">
+    <section className="relative overflow-hidden py-16 sm:py-24">
       <ParallaxImage strength={40}>
         <Image
           src="/landing/cta-bg.png"

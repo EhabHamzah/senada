@@ -4,7 +4,7 @@ import { FadeInWhenVisible } from "@/components/reactbits/FadeInWhenVisible";
 
 export function JournalSection() {
   return (
-    <section id="jurnal" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="jurnal" className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <div className="mb-12 flex items-end justify-between">
         <div>
           <p className="font-display text-base uppercase tracking-[0.2em] text-copper">
@@ -16,7 +16,7 @@ export function JournalSection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {journalPosts.map((post, i) => (
           <FadeInWhenVisible key={post.id} delay={i * 0.1}>
             <article className="group">
@@ -26,7 +26,7 @@ export function JournalSection() {
                   alt={post.title}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, 33vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </div>
               <p className="mt-4 font-mono text-xs text-ink/40 dark:text-cream/40">

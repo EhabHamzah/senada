@@ -21,7 +21,7 @@ export function ThemeToggle() {
     <button
       onClick={toggleTheme}
       aria-label="Ganti mode tampilan"
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-copper/25 text-copper transition-colors hover:bg-copper/10"
+      className="flex h-9 w-9 items-center justify-center rounded-full text-copper transition-colors hover:bg-copper/10"
     >
       <AppIcon icon={ICONS.sun} width={16} className="hidden dark:block" />
       <AppIcon icon={ICONS.moon} width={16} className="block dark:hidden" />

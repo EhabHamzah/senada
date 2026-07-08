@@ -3,8 +3,8 @@ import { stats } from "@/lib/landingData";
 
 export function StatsSection() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <div className="grid grid-cols-1 gap-8 rounded-3xl border border-copper/15 p-10 sm:grid-cols-3">
+    <section className="mx-auto max-w-6xl px-6 py-14 sm:py-20">
+      <div className="grid grid-cols-1 gap-8 rounded-3xl border border-copper/15 p-6 sm:grid-cols-3 sm:p-10">
         {stats.map((stat) => (
           <div key={stat.id} className="text-center">
             <p className="font-display text-4xl text-copper">

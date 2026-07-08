@@ -18,7 +18,7 @@ export function CartLink() {
     <Link
       href="/cart"
       aria-label={`Buka keranjang${totalItems > 0 ? `, ${totalItems} item` : ""}`}
-      className="relative flex h-9 w-9 items-center justify-center rounded-full border border-copper/25 text-copper transition-colors hover:bg-copper/10"
+      className="relative flex h-9 w-9 items-center justify-center rounded-full text-copper transition-colors hover:bg-copper/10"
     >
       <AppIcon icon={ICONS.shoppingBag} width={16} />
       {totalItems > 0 && (

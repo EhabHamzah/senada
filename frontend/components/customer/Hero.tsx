@@ -52,7 +52,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative flex min-h-[85vh] items-center overflow-hidden">
+    <section className="relative flex min-h-[85vh] min-h-[85dvh] items-center overflow-hidden">
       {/* Background crossfade antar slide */}
       <AnimatePresence>
         <motion.div
@@ -97,14 +97,14 @@ export function Hero() {
       <button
         onClick={() => goTo(index - 1)}
         aria-label="Slide sebelumnya"
-        className="absolute left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cream/25 bg-ink/30 text-cream backdrop-blur-sm transition-colors hover:bg-ink/50 sm:left-8"
+        className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cream/25 bg-ink/30 text-cream backdrop-blur-sm transition-colors hover:bg-ink/50 sm:flex sm:left-8"
       >
         <AppIcon icon={ICONS.chevronLeft} width={20} />
       </button>
       <button
         onClick={() => goTo(index + 1)}
         aria-label="Slide berikutnya"
-        className="absolute right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cream/25 bg-ink/30 text-cream backdrop-blur-sm transition-colors hover:bg-ink/50 sm:right-8"
+        className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cream/25 bg-ink/30 text-cream backdrop-blur-sm transition-colors hover:bg-ink/50 sm:flex sm:right-8"
       >
         <AppIcon icon={ICONS.chevronRight} width={20} />
       </button>
@@ -120,7 +120,7 @@ export function Hero() {
             </p>
           </div>
 
-          <h1 className="font-display text-5xl font-bold leading-[1.1] text-cream sm:text-7xl">
+          <h1 className="font-display text-4xl font-bold leading-[1.1] text-cream sm:text-5xl md:text-6xl lg:text-7xl">
             <RevealText text={slide.headingLines[0]} trigger="mount" />
             <br />
             <RevealText text={slide.headingLines[1]} delay={0.25} trigger="mount" />

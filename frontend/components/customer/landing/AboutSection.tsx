@@ -7,7 +7,7 @@ import { FadeInWhenVisible } from "@/components/reactbits/FadeInWhenVisible";
 
 export function AboutSection() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="about" className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <FadeInWhenVisible className="relative aspect-[7/8] w-full overflow-hidden rounded-3xl">
           <ParallaxImage>

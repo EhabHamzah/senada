@@ -10,6 +10,7 @@ import { TestimonialsSection } from "@/components/customer/landing/TestimonialsS
 import { StatsSection } from "@/components/customer/landing/StatsSection";
 import { JournalSection } from "@/components/customer/landing/JournalSection";
 import { CtaSection } from "@/components/customer/landing/CtaSection";
+import { MapSection } from "@/components/customer/landing/MapSection";
 import { SectionBackground } from "@/components/reactbits/SectionBackground";
 
 /**
@@ -92,6 +93,8 @@ export default async function HomePage() {
 
       <SectionBackground>
         <JournalSection />
+
+      <MapSection />
       </SectionBackground>
 
       <CtaSection />

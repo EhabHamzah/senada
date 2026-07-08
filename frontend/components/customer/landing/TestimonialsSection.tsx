@@ -16,7 +16,7 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section id="testimoni" className="bg-ink py-24 text-cream">
+    <section id="testimoni" className="bg-ink py-16 text-cream sm:py-24">
       <div className="mx-auto max-w-3xl px-6 text-center">
         <p className="font-display text-base uppercase tracking-[0.2em] text-copper">
           Kata Pelanggan
