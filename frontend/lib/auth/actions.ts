@@ -51,6 +51,9 @@ export async function loginAction(
   console.error("DEBUG password dari form:", JSON.stringify(password));
   console.error("DEBUG hash dari env (60 char?):", adminPasswordHash.length, JSON.stringify(adminPasswordHash));
 
+  console.error("DEBUG panjang hash dari env:", adminPasswordHash.length);
+  console.error("DEBUG isi hash dari env:", JSON.stringify(adminPasswordHash));
+
   const isUsernameValid = username === adminUsername;
   // bcrypt.compare timing-safe untuk perbandingan password. Tetap
   // dijalankan meski username salah, supaya waktu respons tidak
